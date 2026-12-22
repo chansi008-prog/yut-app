@@ -6,7 +6,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("yut-v") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // 저장본을 먼저 보여 주고, 뒤에서 새 파일을 받아 둔다 (글꼴 포함)
 self.addEventListener("fetch", e => {
